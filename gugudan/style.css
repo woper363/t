@@ -1,0 +1,250 @@
+:root {
+    --bg-color: #ffe6f2; /* 화사하고 밝은 핑크빛 배경색 */
+    --primary-color: #ff477e; /* 핫핑크 (강조 포인트 버튼) */
+    --secondary-color: #00b4d8; /* 시원한 스카이블루 */
+    --danger-color: #ff9f1c; /* 경고/뒤로가기 주황색 */
+    --success-color: #2dc653; /* 정답 초록색 */
+    --text-color: #2b2d42; /* 기본적인 진한 남색 폰트 컬러 */
+    --shadow-color: rgba(0,0,0,0.15); /* 묵직한 그림자 효과를 위한 색 */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Jua', sans-serif; /* 귀엽고 둥글둥글한 구글 웹 폰트 */
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+    /* 스티커를 붙인 듯한 도트 무늬 배경 */
+    background-image: radial-gradient(#ffb3c6 3px, transparent 3px);
+    background-size: 50px 50px;
+}
+
+#app {
+    width: 100%;
+    max-width: 600px;
+    padding: 20px;
+    text-align: center;
+}
+
+/* --- 각 화면(메인/학습/퀴즈)을 나타내는 컨테이너 --- */
+.screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+}
+
+.view-active {
+    display: flex;
+    animation: zoomIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.view-hidden {
+    display: none !important;
+}
+
+/* --- 타이틀 디자인 --- */
+.title {
+    font-size: 3.5rem;
+    color: var(--primary-color);
+    /* 굵은 테두리와 겹치는 입체 그림자(매우 만화적인 느낌) */
+    text-shadow: 3px 3px 0 #fff, 6px 6px 0 var(--secondary-color);
+    margin-bottom: 40px;
+    line-height: 1.2;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    color: var(--secondary-color);
+    text-shadow: 2px 2px 0 #fff, 4px 4px 0 var(--danger-color);
+    margin-bottom: 20px;
+}
+
+/* --- 말랑말랑 젤리 버튼 UI --- */
+.jelly-btn {
+    font-family: 'Jua', sans-serif;
+    font-size: 1.8rem;
+    padding: 15px 30px;
+    margin: 10px;
+    border: 5px solid white;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 8px 0 var(--shadow-color);
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.jelly-btn:hover {
+    transform: translateY(-5px) scale(1.05); /* 마우스를 올리면 튀어오름 */
+    box-shadow: 0 13px 0 rgba(0,0,0,0.2);
+}
+
+.jelly-btn:active {
+    transform: translateY(5px) scale(0.95); /* 누르면 푹 눌리는 느낌 */
+    box-shadow: 0 3px 0 var(--shadow-color);
+}
+
+.btn-primary { background-color: var(--primary-color); color: white; }
+.btn-secondary { background-color: var(--secondary-color); color: white; }
+.btn-danger { background-color: var(--danger-color); color: white; border-radius: 30px; font-size: 1.4rem;}
+
+.menu-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* --- 구구단 학습 모드 (숫자 그리드 배치) --- */
+.number-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.num-btn {
+    background-color: var(--success-color);
+    color: white;
+    font-size: 2.5rem;
+    width: 80px;
+    height: 80px;
+    border-radius: 40px; /* 완전한 동그라미 */
+    border: 4px solid white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 6px 0 var(--shadow-color);
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.num-btn:hover {
+    transform: scale(1.15) rotate(5deg); /* 통통 튀고 기울어지는 효과 */
+}
+
+/* 버튼 컬러 다양하게 변주 주기 */
+.num-btn:nth-child(even) { background-color: var(--primary-color); }
+.num-btn:nth-child(3n) { background-color: var(--secondary-color); }
+
+.study-card {
+    background: white;
+    border: 5px solid var(--secondary-color);
+    border-radius: 20px;
+    padding: 20px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.study-list {
+    font-size: 2rem;
+    line-height: 1.8;
+    color: var(--text-color);
+}
+
+.study-item {
+    border-bottom: 2px dashed #ffe6f2; /* 점선 효과 */
+}
+
+/* --- 구구단 퀴즈 모드 디자인--- */
+.quiz-container {
+    background: white;
+    border: 5px solid var(--primary-color);
+    border-radius: 30px;
+    padding: 30px;
+    width: 100%;
+    margin-top: 10px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+.question-text {
+    font-size: 4rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 0px #eee;
+}
+
+.options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.option-btn {
+    font-family: inherit;
+    font-size: 2.2rem;
+    padding: 15px;
+    border-radius: 20px;
+    border: 4px solid white;
+    background-color: var(--secondary-color);
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 6px 0 var(--shadow-color);
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.option-btn:hover {
+    transform: scale(1.05); /* 살짝 커짐 */
+}
+
+.option-btn.correct { background-color: var(--success-color); pointer-events: none;}
+.option-btn.wrong { background-color: var(--danger-color); pointer-events: none; }
+
+.score-board {
+    font-size: 2rem;
+    background: white;
+    padding: 10px 20px;
+    border-radius: 30px;
+    border: 4px solid var(--danger-color);
+    color: var(--danger-color);
+    margin-bottom: 20px;
+    display: inline-block;
+    box-shadow: 0 4px 0 var(--shadow-color);
+}
+
+.feedback-text {
+    font-size: 2rem;
+    min-height: 40px; /* 글씨가 없을 때도 공간 차지 유지 */
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+/* 유틸리티 클래스 */
+.hidden { display: none !important; }
+.mt-20 { margin-top: 20px; }
+
+/* --- 애니메이션 Keyframes --- */
+@keyframes zoomIn {
+    0% { opacity: 0; transform: scale(0.5); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.1); opacity: 0; }
+    80% { transform: scale(1.05); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* 치명적인 오답일 때 버튼이 흔들리는(도리도리) 효과 */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-15px); }
+    40%, 80% { transform: translateX(15px); }
+}
+
+/* 애니메이션 클래스 할당 */
+.bounce-in { animation: bounce 2s infinite ease-in-out; }
+.shake-anim { animation: shake 0.4s ease-in-out; }
